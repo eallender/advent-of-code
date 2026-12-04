@@ -1,6 +1,12 @@
+(* File reading *)
 let read_file filename = In_channel.with_open_text filename In_channel.input_all
 let read_lines filename = In_channel.with_open_text filename In_channel.input_lines
 
+(* Debug helpers*)
+let print_arr arr =
+  arr |> Array.to_list |> List.map string_of_int |> String.concat "; " |> Printf.printf "[|%s|]\n"
+
+(* Main process handling *)
 let parse_args () =
   if Array.length Sys.argv <> 3 then (
     Printf.eprintf "Usage: %s <part> <input>\n" Sys.argv.(0);
